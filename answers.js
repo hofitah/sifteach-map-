@@ -4,7 +4,7 @@
    Sent when the visitor leaves the page, and only what changed since the last send. */
 (function () {
   'use strict';
-  var URL_ = window.SIFTEACH_SHEET_URL;
+  var URL_ = window.SIFTEACH_ANSWERS_URL;
   if (!URL_) return;
   var page = (location.pathname.split('/').pop() || 'index.html').replace('.html', '') || 'index';
   var SKIP_IDS = /^(gName|gEmail|gPhone|regName|regEmail|regPhone)$/;

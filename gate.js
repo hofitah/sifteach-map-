@@ -32,7 +32,7 @@
     '<label for="gEmail">מייל</label><input id="gEmail" type="email" autocomplete="email" dir="ltr" required aria-required="true">' +
     '<label for="gPhone">טלפון</label><input id="gPhone" type="tel" autocomplete="tel" dir="ltr" required aria-required="true">' +
     '<label class="chk"><input id="gMail" type="checkbox"> <span>אני מאשר/ת קבלת דיוור ועדכונים מאת מרכז סיפתח</span></label>' +
-    '<p class="note">הפרטים נשמרים אצל מרכז סיפתח ומשמשים ליצירת קשר בנוגע לליווי בחיפוש עבודה. ההתקדמות שלך במפה נשמרת במכשיר הזה בלבד. <a href="privacy.html" target="_blank" rel="noopener">למדיניות הפרטיות</a></p>' +
+    '<p class="note">הפרטים נשמרים אצל מרכז סיפתח ומשמשים ליצירת קשר בנוגע לליווי בחיפוש עבודה. ההתקדמות שלך במפה נשמרת במכשיר הזה. התשובות שתמלא/י במדריך נשמרות אצלנו באופן אנונימי, בלי שם וטלפון, כדי לשפר אותו. <a href="privacy.html" target="_blank" rel="noopener">למדיניות הפרטיות</a></p>' +
     '<div class="err" role="alert" aria-live="assertive"></div>' +
     '<button type="submit">כניסה למפה ←</button>' +
     '</form>';
@@ -63,6 +63,8 @@
       document.documentElement.style.overflow = '';
       others.forEach(function (el) { el.removeAttribute('inert'); el.removeAttribute('aria-hidden'); });
       g.remove();
+      try { window.sifteachTrack && window.sifteachTrack('sign_up', { method: 'entry_form', mailing_opt_in: mail }); } catch (e) {}
+      document.dispatchEvent(new CustomEvent('sifteach:gate-closed'));
     };
     var url = window.SIFTEACH_SHEET_URL;
     if (!url) { done(); return; }

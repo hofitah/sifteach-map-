@@ -55,3 +55,6 @@ input[type=checkbox],input[type=range]{accent-color:#C1272D}
 .logos img[src="logo-rashut.png"]{height:46px}
 
 .stnum::before{content:var(--stnum,"")}
+
+#introProgress img{max-width:30%;height:auto}
+@media (max-width:760px){#introProgress{flex-direction:column;align-items:stretch!important;padding:20px!important}#introProgress img{display:none}}

@@ -136,6 +136,12 @@
     st = load(); st.done = st.done || {}; st.chk = st.chk || {};
     st.done[k] = !st.done[k];
     store(st); render();
+    try {
+      var T = window.sifteachTrack;
+      if (T) {
+        T(st.done[k] ? 'station_done' : 'station_undone', { station: k, number: ORDER.indexOf(k) + 1, week: WEEK(k), done_total: countDone() });
+      }
+    } catch (e) {}
     var msg = panel.querySelector('[role=status]');
     msg.textContent = st.done[k] ? 'מעולה! התחנה סומנה גם על המפה.' : 'הסימון בוטל.';
     var b = panel.querySelector(page.ids.length > 1 ? '.wk[data-k="' + k + '"]' : '.main'); if (b) b.focus();
